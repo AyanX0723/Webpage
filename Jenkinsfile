@@ -1,7 +1,4 @@
-
-
-
-  pipeline {
+pipeline {
     agent any
 
     stages {
@@ -12,21 +9,15 @@
             }
         }
 
+        stage('Check Files') {
+            steps {
+                bat 'dir'
+            }
+        }
+
         stage('Build') {
             steps {
-                echo 'Building website...'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Testing website...'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Deploying website...'
+                bat 'echo Building Webpage'
             }
         }
 
